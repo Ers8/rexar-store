@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace Tests\Support;
 
 use App\Models\ActivityLog;
 use App\Models\Game;
@@ -14,7 +14,7 @@ use App\Models\Voucher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-class DatabaseSeeder extends Seeder
+class RexarStoreTestSeeder extends Seeder
 {
     public function run(): void
     {

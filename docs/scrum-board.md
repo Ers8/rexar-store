@@ -109,7 +109,7 @@ Sprint 6 (berstatus **Review / Testing**).
 
 | ID | Kartu | Prioritas | Estimasi | Bukti hasil |
 |----|-------|-----------|----------|-------------|
-| SB5-01 | Migrasi backend Laravel 12 + database (migrasi, model, seeder, API) — menggantikan `localStorage` (eks PB-13) | High | 13 | `app/`, `database/`, `routes/web.php` |
+| SB5-01 | Migrasi backend Laravel 12 + database (migrasi, model, API) — menggantikan `localStorage` (eks PB-13) | High | 13 | `app/`, `database/`, `routes/web.php` |
 | SB5-02 | Verifikasi nickname server-side via API `ihsangan/valid` + validasi ulang saat checkout | High | 8 | `GameNicknameService`, `StorefrontController::verifyGameId`, `createTopupOrder` |
 | SB5-03 | Keamanan & stok: password joki terenkripsi, reservasi akun `RESERVED`, auto-expire 15 menit (`orders:expire`), privasi invoice, maintenance blokir titip jual | High | 8 | `Order` cast `encrypted`, `OrderExpiryService`, `ExpireOrders`, `StorefrontController`, `AdminController` |
 | SB5-04 | Akun member: edit profil, ganti password, lupa/reset password, riwayat transaksi (eks PB-15) | Medium | 5 | `AuthController`, `resources/views/auth/forgot-password.blade.php`, `reset-password.blade.php`, `storefront.blade.php` |

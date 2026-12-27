@@ -11,7 +11,6 @@ use App\Models\PaymentMethod;
 use App\Models\StoreSetting;
 use App\Models\User;
 use App\Models\Voucher;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +19,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use Tests\Support\RexarStoreTestSeeder;
 use Tests\TestCase;
 
 class RexarStoreTest extends TestCase
@@ -39,7 +39,7 @@ class RexarStoreTest extends TestCase
             'services.midtrans.api_base_url' => null,
         ]);
 
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(RexarStoreTestSeeder::class);
     }
 
     public function test_guest_and_member_cannot_access_admin_panel(): void

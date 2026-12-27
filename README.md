@@ -116,7 +116,7 @@ rexar-store/
 │   └── Services/            # GameNicknameService, MidtransService, OrderExpiryService, OwnerReportExcel
 ├── database/
 │   ├── migrations/          # Skema tabel & relasi (termasuk reservasi/password joki & kolom pembayaran Midtrans)
-│   └── seeders/             # Seeder data demo lengkap
+│   └── factories/           # Factory model untuk pengujian
 ├── public/
 │   ├── assets/img/          # Banner & gambar game
 │   └── favicon.svg          # Ikon situs
@@ -127,7 +127,7 @@ rexar-store/
 ├── routes/
 │   ├── web.php              # Route halaman & JSON API
 │   └── console.php          # Scheduler orders:expire tiap menit
-├── tests/Feature/           # Pengujian otomatis (RexarStoreTest)
+├── tests/                   # Pengujian otomatis (Feature/RexarStoreTest + fixture Tests/Support)
 └── docs/scrum-board.md      # Model Board Scrum
 ```
 
@@ -138,7 +138,8 @@ composer install
 cp .env.example .env
 php artisan key:generate
 # Sesuaikan koneksi database di .env (SQLite default, atau aktifkan MySQL)
-php artisan migrate:fresh --seed
+php artisan migrate
+php artisan storage:link
 php artisan serve
 ```
 
@@ -173,15 +174,17 @@ Untuk menjalankan pengujian otomatis (memakai SQLite in-memory dari `phpunit.xml
 php artisan test
 ```
 
-## Akun Demo
+## Akun Admin Pertama
 
-| Username | Password   | Role   |
-|----------|------------|--------|
-| `owner`  | `owner123` | OWNER  |
-| `admin`  | `admin123` | ADMIN  |
-| `desta`  | `123456`   | MEMBER |
+Database hasil `php artisan migrate` belum berisi akun (repo ini tidak menyertakan seeder data demo). Buat akun **OWNER** pertama lewat Tinker:
 
-Login sebagai **owner** atau **admin** untuk membuka `/admin`. Menu **Laporan Owner** hanya dapat diakses oleh role **OWNER**. Akun **MEMBER** tidak memiliki akses ke panel admin.
+```bash
+php artisan tinker --execute="\App\Models\User::create(['name' => 'Owner REXAR', 'username' => 'owner', 'email' => 'owner@rexarstore.id', 'phone' => '081234567890', 'role' => 'OWNER', 'provider' => 'local', 'password' => 'owner123']);"
+```
+
+- Akun **MEMBER** bisa mendaftar sendiri lewat `/register`.
+- Akun **ADMIN** dapat dibuat lewat panel admin (menu Manajemen Pengguna) setelah login sebagai OWNER, atau dengan perintah Tinker serupa memakai role `ADMIN`.
+- Login sebagai **OWNER** atau **ADMIN** untuk membuka `/admin`. Menu **Laporan Owner** hanya dapat diakses oleh role **OWNER**; akun **MEMBER** tidak memiliki akses ke panel admin.
 
 ## Catatan Eksternal
 
