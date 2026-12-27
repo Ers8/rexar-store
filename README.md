@@ -4,6 +4,8 @@ Website top up game, jasa joki, dan marketplace akun game berbasis **Laravel 12*
 
 > **Status:** Backend **Laravel 12** aktif penuh — database MySQL (konfigurasi `.env` lokal; `.env.example` default SQLite, pengujian otomatis memakai SQLite `:memory:`), autentikasi sesi & RBAC (`OWNER`, `ADMIN`, `MEMBER`), verifikasi nickname server-side, pembayaran **Midtrans Snap** (dengan fallback transfer manual bila key belum diisi), dan seluruh alur transaksi berjalan di database. Halaman lama `.html` hanya dipertahankan sebagai redirect kompatibilitas.
 
+> **Board Scrum:** [Model Board Scrum REXAR STORE](docs/scrum-board.md) — kolom, field, kartu Sprint 1–6, dan template kartu untuk board GitHub Projects.
+
 ## Fitur
 
 ### Halaman Pengguna (`/`)
