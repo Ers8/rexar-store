@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Masuk — REXAR STORE</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,31 +40,28 @@
 </head>
 <body class="min-h-screen flex flex-col bg-surface-base text-zinc-100 antialiased">
 
-  <!-- SIMPLE TOP HEADER -->
   <header class="border-b border-surface-border bg-surface-card">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <a href="index.html" class="flex items-center">
+      <a href="{{ route('home') }}" class="flex items-center">
         <span class="text-base font-extrabold tracking-tight text-white">REXAR<span class="text-accent-500">STORE</span></span>
       </a>
 
-      <a href="index.html" class="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors">
+      <a href="{{ route('home') }}" class="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors">
         <i class="fa-solid fa-arrow-left text-[11px]"></i>
         Kembali ke Beranda
       </a>
     </div>
   </header>
 
-  <!-- MAIN LOGIN CARD -->
   <main class="flex-1 flex items-center justify-center p-4 py-10">
     <div class="w-full max-w-md bg-surface-card border border-surface-border rounded-xl p-6 sm:p-8 space-y-5">
-      
+
       <div class="space-y-1">
         <h1 class="text-xl font-bold text-white">Masuk ke Akun Anda</h1>
         <p id="login-subtitle" class="text-xs text-zinc-400">Silakan masuk untuk melanjutkan transaksi atau membuka portal admin.</p>
       </div>
 
-      <!-- Redirect Notice if coming from Admin -->
-      <div id="admin-redirect-notice" class="hidden p-3 rounded-lg bg-surface-inner border border-accent-500/40 text-xs text-accent-400 space-y-2">
+      <div id="admin-redirect-notice" class="{{ ($redirectParam ?? null) === 'admin' ? '' : 'hidden' }} p-3 rounded-lg bg-surface-inner border border-accent-500/40 text-xs text-accent-400 space-y-2">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-shield-halved"></i>
           <span>Masuk dengan akun <strong>Admin</strong> atau <strong>Owner</strong> untuk mengakses Dashboard.</span>
@@ -76,13 +74,11 @@
         </div>
       </div>
 
-      <!-- Error Alert -->
-      <div id="error-box" class="hidden p-3 rounded-lg bg-red-950/50 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
+      <div id="error-box" class="{{ $errors->any() ? '' : 'hidden' }} p-3 rounded-lg bg-red-950/50 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
         <i class="fa-solid fa-circle-exclamation"></i>
-        <span id="error-msg">Username atau password salah.</span>
+        <span id="error-msg">{{ $errors->first() ?: 'Username atau password salah.' }}</span>
       </div>
 
-      <!-- CONTINUE WITH GOOGLE BUTTON -->
       <button type="button" onclick="openGooglePicker()" class="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-xs flex items-center justify-center gap-2.5 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -93,18 +89,16 @@
         Lanjutkan dengan Akun Google
       </button>
 
-      <!-- DIVIDER -->
       <div class="relative flex items-center py-1">
         <div class="flex-grow border-t border-surface-border"></div>
         <span class="flex-shrink mx-3 text-[11px] text-zinc-500">atau masuk dengan username</span>
         <div class="flex-grow border-t border-surface-border"></div>
       </div>
 
-      <!-- LOGIN FORM (NO TOGGLE) -->
       <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
         <div class="space-y-1.5">
           <label class="text-zinc-300 font-medium block">Username atau Email</label>
-          <input type="text" id="inp-username" placeholder="Masukkan username atau email" class="w-full bg-surface-inner border border-surface-border rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:border-accent-500">
+          <input type="text" id="inp-username" value="{{ old('username') }}" placeholder="Masukkan username atau email" class="w-full bg-surface-inner border border-surface-border rounded-lg px-3.5 py-2.5 text-white focus:outline-none focus:border-accent-500">
         </div>
 
         <div class="space-y-1.5">
@@ -119,21 +113,20 @@
 
         <div class="flex items-center justify-between text-[11px]">
           <label class="flex items-center gap-2 text-zinc-400 cursor-pointer">
-            <input type="checkbox" checked class="accent-amber-500 rounded">
+            <input type="checkbox" id="inp-remember" checked class="accent-amber-500 rounded">
             Ingat saya
           </label>
-          <a href="#" onclick="alert('Silakan hubungi Admin atau Owner untuk reset password.'); return false;" class="text-accent-400 hover:underline">Lupa password?</a>
+          <a href="{{ route('password.request') }}" class="text-accent-400 hover:underline">Lupa password?</a>
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-accent-500 hover:bg-accent-400 text-zinc-950 font-bold text-xs tracking-wide transition-colors">
+        <button type="submit" id="btn-login-submit" class="w-full py-2.5 rounded-lg bg-accent-500 hover:bg-accent-400 text-zinc-950 font-bold text-xs tracking-wide transition-colors">
           Masuk
         </button>
       </form>
 
-      <!-- DIRECT LINK TO REGISTER PAGE -->
       <div class="pt-3 border-t border-surface-border text-center text-xs text-zinc-400">
         Belum punya akun?
-        <a href="register.html" class="text-accent-400 font-bold hover:underline ml-1">Daftar sekarang</a>
+        <a href="{{ route('register') }}" class="text-accent-400 font-bold hover:underline ml-1">Daftar sekarang</a>
       </div>
 
     </div>
@@ -158,7 +151,7 @@
       <p class="text-[11px] text-zinc-400">Untuk melanjutkan ke <strong class="text-white">REXAR STORE</strong></p>
 
       <div class="space-y-2">
-        <button onclick="loginWithGoogle('Desta Erlangga', 'desta.erlangga@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
+        <button type="button" onclick="loginWithGoogle('Desta Erlangga', 'desta.erlangga@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
           <div class="w-8 h-8 rounded-full bg-accent-500 text-zinc-950 font-bold text-xs flex items-center justify-center">DE</div>
           <div>
             <div class="text-xs font-bold text-white">Desta Erlangga</div>
@@ -166,7 +159,7 @@
           </div>
         </button>
 
-        <button onclick="loginWithGoogle('Rexar Gaming', 'rexar.store@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
+        <button type="button" onclick="loginWithGoogle('Rexar Gaming', 'rexar.store@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
           <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">RG</div>
           <div>
             <div class="text-xs font-bold text-white">Rexar Gaming</div>
@@ -178,26 +171,8 @@
   </div>
 
   <script>
-    const DEFAULT_USERS = [
-      { username: 'admin', pass: 'admin123', name: 'Admin Reza', role: 'ADMIN' },
-      { username: 'owner', pass: 'owner123', name: 'Owner REXAR', role: 'OWNER' },
-      { username: 'desta', pass: '123456', name: 'Desta Erlangga', role: 'MEMBER' }
-    ];
-
-    function getUsers() {
-      const saved = localStorage.getItem('rexar_users');
-      if (saved) {
-        try { return JSON.parse(saved); } catch(e) {}
-      }
-      localStorage.setItem('rexar_users', JSON.stringify(DEFAULT_USERS));
-      return DEFAULT_USERS;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const redirectParam = params.get('redirect');
-    if (redirectParam === 'admin') {
-      document.getElementById('admin-redirect-notice').classList.remove('hidden');
-    }
+    const REDIRECT_PARAM = @json($redirectParam ?? null);
+    const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     function fillDemo(username, password) {
       document.getElementById('inp-username').value = username;
@@ -217,36 +192,53 @@
       }
     }
 
-    function handleLogin(e) {
+    function showError(msg) {
+      document.getElementById('error-msg').innerText = msg;
+      document.getElementById('error-box').classList.remove('hidden');
+    }
+
+    async function handleLogin(e) {
       e.preventDefault();
-      const uname = document.getElementById('inp-username').value.trim().toLowerCase();
+      const uname = document.getElementById('inp-username').value.trim();
       const pwd = document.getElementById('inp-password').value;
-      const errBox = document.getElementById('error-box');
-      const errMsg = document.getElementById('error-msg');
+      const remember = document.getElementById('inp-remember').checked;
+      const btn = document.getElementById('btn-login-submit');
 
       if (!uname || !pwd) {
-        errMsg.innerText = 'Username dan password wajib diisi.';
-        errBox.classList.remove('hidden');
+        showError('Username dan password wajib diisi.');
         return;
       }
 
-      const users = getUsers();
-      const found = users.find(u => u.username.toLowerCase() === uname && u.pass === pwd);
-      if (!found) {
-        errMsg.innerText = 'Username atau password salah. Silakan coba lagi.';
-        errBox.classList.remove('hidden');
-        return;
-      }
+      btn.disabled = true;
+      btn.innerText = 'Memproses...';
+      document.getElementById('error-box').classList.add('hidden');
 
-      if (found.role === 'ADMIN' || found.role === 'OWNER') {
-        localStorage.setItem('rexar_current_user', JSON.stringify(found));
-        window.location.href = 'admin.html';
-      } else if (redirectParam === 'admin') {
-        errMsg.innerText = 'Akun ini bukan admin. Gunakan akun demo owner / owner123 atau admin / admin123.';
-        errBox.classList.remove('hidden');
-      } else {
-        localStorage.setItem('rexar_current_user', JSON.stringify(found));
-        window.location.href = 'index.html';
+      try {
+        const res = await fetch(@json(route('login.submit')), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': CSRF_TOKEN,
+          },
+          body: JSON.stringify({
+            username: uname,
+            password: pwd,
+            remember: remember,
+            redirect: REDIRECT_PARAM,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.message || 'Username atau password salah.');
+          return;
+        }
+        window.location.href = data.redirect || @json(route('home'));
+      } catch (err) {
+        showError('Terjadi kesalahan koneksi ke server.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Masuk';
       }
     }
 
@@ -256,10 +248,29 @@
     function closeGooglePicker() {
       document.getElementById('modal-google').classList.add('hidden');
     }
-    function loginWithGoogle(name, email) {
-      const userObj = { username: email, name: name, role: 'MEMBER', provider: 'google' };
-      localStorage.setItem('rexar_current_user', JSON.stringify(userObj));
-      window.location.href = 'index.html';
+
+    async function loginWithGoogle(name, email) {
+      try {
+        const res = await fetch(@json(route('auth.google-demo')), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': CSRF_TOKEN,
+          },
+          body: JSON.stringify({ name, email }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          closeGooglePicker();
+          showError(data.message || 'Gagal masuk dengan Google.');
+          return;
+        }
+        window.location.href = data.redirect || @json(route('home'));
+      } catch (err) {
+        closeGooglePicker();
+        showError('Terjadi kesalahan koneksi ke server.');
+      }
     }
   </script>
 </body>

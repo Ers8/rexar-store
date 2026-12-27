@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Daftar Akun — REXAR STORE</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,36 +40,32 @@
 </head>
 <body class="min-h-screen flex flex-col bg-surface-base text-zinc-100 antialiased">
 
-  <!-- SIMPLE TOP HEADER -->
   <header class="border-b border-surface-border bg-surface-card">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <a href="index.html" class="flex items-center">
+      <a href="{{ route('home') }}" class="flex items-center">
         <span class="text-base font-extrabold tracking-tight text-white">REXAR<span class="text-accent-500">STORE</span></span>
       </a>
 
-      <a href="index.html" class="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors">
+      <a href="{{ route('home') }}" class="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors">
         <i class="fa-solid fa-arrow-left text-[11px]"></i>
         Kembali ke Beranda
       </a>
     </div>
   </header>
 
-  <!-- MAIN REGISTER CARD -->
   <main class="flex-1 flex items-center justify-center p-4 py-10">
     <div class="w-full max-w-md bg-surface-card border border-surface-border rounded-xl p-6 sm:p-8 space-y-5">
-      
+
       <div class="space-y-1">
         <h1 class="text-xl font-bold text-white">Buat Akun Member Baru</h1>
         <p class="text-xs text-zinc-400">Daftar gratis untuk melacak riwayat top up, joki, dan pembelian akun.</p>
       </div>
 
-      <!-- Error Alert -->
       <div id="reg-error-box" class="hidden p-3 rounded-lg bg-red-950/50 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
         <i class="fa-solid fa-circle-exclamation"></i>
         <span id="reg-error-msg">Mohon lengkapi seluruh data.</span>
       </div>
 
-      <!-- CONTINUE WITH GOOGLE BUTTON -->
       <button type="button" onclick="openGooglePicker()" class="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-xs flex items-center justify-center gap-2.5 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -79,14 +76,12 @@
         Lanjutkan dengan Akun Google
       </button>
 
-      <!-- DIVIDER -->
       <div class="relative flex items-center py-1">
         <div class="flex-grow border-t border-surface-border"></div>
-        <span class="flex-shrink mx-3 text-[11px] text-zinc-500">atau daftar dengan email</span>
+        <span class="flex-shrink mx-3 text-[11px] text-zinc-500">atau daftar dengan username</span>
         <div class="flex-grow border-t border-surface-border"></div>
       </div>
 
-      <!-- REGISTER FORM (NO TOGGLE) -->
       <form onsubmit="handleRegister(event)" class="space-y-3.5 text-xs">
         <div class="space-y-1">
           <label class="text-zinc-300 font-medium block">Nama Lengkap</label>
@@ -113,15 +108,14 @@
           </div>
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-accent-500 hover:bg-accent-400 text-zinc-950 font-bold text-xs tracking-wide transition-colors mt-1">
+        <button type="submit" id="btn-reg-submit" class="w-full py-2.5 rounded-lg bg-accent-500 hover:bg-accent-400 text-zinc-950 font-bold text-xs tracking-wide transition-colors mt-1">
           Daftar Sekarang
         </button>
       </form>
 
-      <!-- DIRECT LINK TO LOGIN PAGE -->
       <div class="pt-3 border-t border-surface-border text-center text-xs text-zinc-400">
         Sudah punya akun?
-        <a href="login.html" class="text-accent-400 font-bold hover:underline ml-1">Masuk di sini</a>
+        <a href="{{ route('login') }}" class="text-accent-400 font-bold hover:underline ml-1">Masuk di sini</a>
       </div>
 
     </div>
@@ -146,7 +140,7 @@
       <p class="text-[11px] text-zinc-400">Pilih akun Google untuk membuat akun <strong class="text-white">REXAR STORE</strong></p>
 
       <div class="space-y-2">
-        <button onclick="registerWithGoogle('Desta Erlangga', 'desta.erlangga@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
+        <button type="button" onclick="registerWithGoogle('Desta Erlangga', 'desta.erlangga@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
           <div class="w-8 h-8 rounded-full bg-accent-500 text-zinc-950 font-bold text-xs flex items-center justify-center">DE</div>
           <div>
             <div class="text-xs font-bold text-white">Desta Erlangga</div>
@@ -154,7 +148,7 @@
           </div>
         </button>
 
-        <button onclick="registerWithGoogle('Rexar Gaming', 'rexar.store@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
+        <button type="button" onclick="registerWithGoogle('Rexar Gaming', 'rexar.store@gmail.com')" class="w-full p-2.5 rounded-lg bg-surface-inner hover:bg-surface-hover border border-surface-border flex items-center gap-3 text-left transition-colors">
           <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">RG</div>
           <div>
             <div class="text-xs font-bold text-white">Rexar Gaming</div>
@@ -166,19 +160,7 @@
   </div>
 
   <script>
-    const DEFAULT_USERS = [
-      { username: 'admin', pass: 'admin123', name: 'Admin Reza', role: 'ADMIN' },
-      { username: 'owner', pass: 'owner123', name: 'Owner REXAR', role: 'OWNER' },
-      { username: 'desta', pass: '123456', name: 'Desta Erlangga', role: 'MEMBER' }
-    ];
-
-    function getUsers() {
-      const saved = localStorage.getItem('rexar_users');
-      if (saved) {
-        try { return JSON.parse(saved); } catch(e) {}
-      }
-      return DEFAULT_USERS;
-    }
+    const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     function toggleRegPass() {
       const inp = document.getElementById('reg-password');
@@ -192,33 +174,56 @@
       }
     }
 
-    function handleRegister(e) {
+    function showRegError(msg) {
+      document.getElementById('reg-error-msg').innerText = msg;
+      document.getElementById('reg-error-box').classList.remove('hidden');
+    }
+
+    async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
       const uname = document.getElementById('reg-username').value.trim().toLowerCase();
       const phone = document.getElementById('reg-phone').value.trim();
       const pwd = document.getElementById('reg-password').value;
-      const errBox = document.getElementById('reg-error-box');
-      const errMsg = document.getElementById('reg-error-msg');
+      const btn = document.getElementById('btn-reg-submit');
 
       if (!name || !uname || !phone || pwd.length < 6) {
-        errMsg.innerText = 'Lengkapi seluruh data & password minimal 6 karakter.';
-        errBox.classList.remove('hidden');
+        showRegError('Lengkapi seluruh data & password minimal 6 karakter.');
         return;
       }
 
-      const users = getUsers();
-      if (users.some(u => u.username.toLowerCase() === uname)) {
-        errMsg.innerText = 'Username sudah terdaftar, gunakan username lain.';
-        errBox.classList.remove('hidden');
-        return;
-      }
+      btn.disabled = true;
+      btn.innerText = 'Mendaftarkan...';
+      document.getElementById('reg-error-box').classList.add('hidden');
 
-      const newUser = { username: uname, pass: pwd, name: name, role: 'MEMBER' };
-      users.push(newUser);
-      localStorage.setItem('rexar_users', JSON.stringify(users));
-      localStorage.setItem('rexar_current_user', JSON.stringify(newUser));
-      window.location.href = 'index.html';
+      try {
+        const res = await fetch(@json(route('register.submit')), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': CSRF_TOKEN,
+          },
+          body: JSON.stringify({
+            name: name,
+            username: uname,
+            phone: phone,
+            password: pwd,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const firstErr = data.errors ? Object.values(data.errors)[0][0] : data.message;
+          showRegError(firstErr || 'Registrasi gagal.');
+          return;
+        }
+        window.location.href = data.redirect || @json(route('home'));
+      } catch (err) {
+        showRegError('Terjadi kesalahan koneksi ke server.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Daftar Sekarang';
+      }
     }
 
     function openGooglePicker() {
@@ -227,10 +232,29 @@
     function closeGooglePicker() {
       document.getElementById('modal-google').classList.add('hidden');
     }
-    function registerWithGoogle(name, email) {
-      const userObj = { username: email, name: name, role: 'MEMBER', provider: 'google' };
-      localStorage.setItem('rexar_current_user', JSON.stringify(userObj));
-      window.location.href = 'index.html';
+
+    async function registerWithGoogle(name, email) {
+      try {
+        const res = await fetch(@json(route('auth.google-demo')), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': CSRF_TOKEN,
+          },
+          body: JSON.stringify({ name, email }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          closeGooglePicker();
+          showRegError(data.message || 'Gagal daftar dengan Google.');
+          return;
+        }
+        window.location.href = data.redirect || @json(route('home'));
+      } catch (err) {
+        closeGooglePicker();
+        showRegError('Terjadi kesalahan koneksi ke server.');
+      }
     }
   </script>
 </body>
